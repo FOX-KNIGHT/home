@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import './Header.css';
 
-// Import team photos (you'll need to add these to your project)
-const asmitpic = '/api/placeholder/150/150';
-const Muskanpic = '/api/placeholder/150/150';
-const Siddhantpic = '/api/placeholder/150/150';
-const Shlokpic = '/api/placeholder/150/150';
-const Mithileshpic = '/api/placeholder/150/150';
+// Import team photos
+import asmitpic from './Photo/Asmit.jpg';
+import Muskanpic from './Photo/Muskan.jpg';
+import Siddhantpic from './Photo/Sidd.png';
+import Shlokpic from './Photo/Shlok.jpg';
+import Mithileshpic from './Photo/Mithilesh.jpg';
 
 const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chaos...') }) => {
   const [statsAnimated, setStatsAnimated] = useState(false);
@@ -16,7 +16,7 @@ const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chao
   const [isNavVisible, setIsNavVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  
+
   const navRef = useRef(null);
   const statsRef = useRef(null);
   const projectRef = useRef(null);
@@ -169,24 +169,24 @@ const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chao
     e.preventDefault();
     const href = e.currentTarget.getAttribute('href');
     const target = document.querySelector(href);
-    
+
     if (target) {
       const navHeight = navRef.current?.offsetHeight || 80;
       const targetPosition = target.offsetTop - navHeight;
-      
+
       window.scrollTo({
         top: targetPosition,
         behavior: 'smooth'
       });
     }
-    
+
     closeMobileMenu();
   }, [closeMobileMenu]);
 
   // Stats animation
   const animateStats = useCallback(() => {
     const statNumbers = document.querySelectorAll('.stat-number');
-    
+
     statNumbers.forEach((stat, index) => {
       const finalNumber = parseInt(stat.dataset.number);
       const suffix = stat.dataset.suffix || '';
@@ -213,7 +213,7 @@ const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chao
   // Feature animation
   const animateFeatures = useCallback(() => {
     const featureItems = document.querySelectorAll('.project-features .feature-item');
-    
+
     featureItems.forEach((feature, index) => {
       setTimeout(() => {
         feature.classList.add('animate-in');
@@ -228,7 +228,7 @@ const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chao
 
     const shapes = ['circle', 'square', 'triangle'];
     const colors = ['#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe'];
-    
+
     const randomColor = colors[Math.floor(Math.random() * colors.length)];
     const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
 
@@ -337,7 +337,7 @@ const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chao
 
     return () => {
       clearTimeout(loadingTimer);
-      
+
       anchorLinks.forEach(anchor => {
         anchor.removeEventListener('click', handleAnchorClick);
       });
@@ -420,9 +420,9 @@ const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chao
               <span className="logo-icon">🏠</span>
               <span className="logo-text">HomeHarmony</span>
             </div>
-            
+
             {/* Mobile Menu Button */}
-            <button 
+            <button
               className={`mobile-menu-btn ${isMobileMenuOpen ? 'active' : ''}`}
               onClick={toggleMobileMenu}
               aria-label="Toggle mobile menu"
@@ -439,8 +439,8 @@ const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chao
               <li><a href="#project" className={`nav-link ${activeSection === 'project' ? 'active' : ''}`}>Solution</a></li>
               <li><a href="#features" className={`nav-link ${activeSection === 'features' ? 'active' : ''}`}>Features</a></li>
               <li>
-                <button 
-                  onClick={() => { openHouseholdChaos(); closeMobileMenu(); }} 
+                <button
+                  onClick={() => { openHouseholdChaos(); closeMobileMenu(); }}
                   className="experience-btn"
                   aria-label="Experience HomeHarmony"
                 >
@@ -499,8 +499,8 @@ const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chao
           <div className="stats-grid">
             {stats.map((stat, index) => (
               <div key={index} className="stat-item">
-                <div 
-                  className="stat-number" 
+                <div
+                  className="stat-number"
                   data-number={stat.number}
                   data-suffix={stat.suffix}
                 >
@@ -559,8 +559,8 @@ const Header = ({ openHouseholdChaos = () => console.log('Opening Household Chao
                 </div>
               </div>
 
-              <button 
-                onClick={openHouseholdChaos} 
+              <button
+                onClick={openHouseholdChaos}
                 className="experience-btn-large"
                 aria-label="Experience Home Harmony"
               >
